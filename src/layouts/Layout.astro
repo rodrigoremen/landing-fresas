@@ -1,0 +1,131 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Descubre el sabor más puro y aesthetic de nuestras fresas con crema." } = Astro.props;
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/webp" href="/images/logo.webp" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+	</head>
+	<body class="overflow-x-hidden">
+		<!-- Custom Cursor -->
+		<div class="cursor-dot hidden md:block"></div>
+		<div class="cursor-outline hidden md:block"></div>
+
+		<nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
+			<div class="container mx-auto px-6 flex justify-between items-center">
+				<a href="#" class="flex items-center gap-3">
+					<img src="/images/logo.webp" alt="Las Mas Fresas Logo" class="h-12 w-auto object-contain" />
+					<span class="text-2xl font-bold text-primary font-serif hidden sm:block">
+						Las Mas <span class="text-slate-900 italic font-normal">Fresas</span>
+					</span>
+				</a>
+				<ul class="hidden md:flex gap-10 items-center">
+					<li><a href="#inicio" class="hover:text-primary transition-colors">Inicio</a></li>
+					<li><a href="#esencia" class="hover:text-primary transition-colors">Esencia</a></li>
+					<li><a href="#menu" class="hover:text-primary transition-colors">Menú</a></li>
+					<li><a href="#contacto" class="px-6 py-2 bg-primary text-white rounded-full text-sm font-semibold hover:bg-primary-dark transition-all">Pedir Ahora</a></li>
+				</ul>
+				<button class="md:hidden text-slate-900">
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+					</svg>
+				</button>
+			</div>
+		</nav>
+
+		<slot />
+
+		<footer class="bg-slate-50 border-t border-slate-200 py-20 px-6">
+			<div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+				<div>
+					<a href="#" class="flex items-center gap-3 mb-6">
+						<img src="/images/logo.webp" alt="Las Mas Fresas Logo" class="h-10 w-auto" />
+						<span class="text-2xl font-bold text-primary font-serif">Las Mas <span class="text-slate-900 italic font-normal">Fresas</span></span>
+					</a>
+					<p class="mt-4 text-slate-500 max-w-xs">Elevando el postre clásico a una experiencia sensorial y estética inigualable.</p>
+				</div>
+				<div>
+					<h4 class="font-bold mb-6">Navegación</h4>
+					<ul class="space-y-3 text-slate-600">
+						<li><a href="#inicio" class="hover:text-primary">Inicio</a></li>
+						<li><a href="#esencia" class="hover:text-primary">Esencia</a></li>
+						<li><a href="#menu" class="hover:text-primary">Menú</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4 class="font-bold mb-6">Síguenos</h4>
+					<div class="flex gap-4">
+						<a href="#" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-cream hover:text-primary transition-all">IG</a>
+						<a href="#" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-cream hover:text-primary transition-all">TK</a>
+					</div>
+				</div>
+			</div>
+			<div class="container mx-auto mt-20 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+				<p>&copy; 2024 Las Más Fresas. Amor en cada bocado.</p>
+			</div>
+		</footer>
+
+		<script>
+			// Navigation effects
+			const nav = document.getElementById('main-nav');
+			window.addEventListener('scroll', () => {
+				if (window.scrollY > 50) {
+					nav?.classList.add('glass', 'py-4', 'shadow-sm');
+					nav?.classList.remove('py-6');
+				} else {
+					nav?.classList.remove('glass', 'py-4', 'shadow-sm');
+					nav?.classList.add('py-6');
+				}
+			});
+
+			// Custom Cursor
+			const dot = document.querySelector('.cursor-dot');
+			const outline = document.querySelector('.cursor-outline');
+
+			window.addEventListener('mousemove', (e) => {
+				if (dot instanceof HTMLElement) {
+					dot.style.left = `${e.clientX}px`;
+					dot.style.top = `${e.clientY}px`;
+				}
+				
+				outline?.animate({
+					left: `${e.clientX}px`,
+					top: `${e.clientY}px`
+				}, { duration: 500, fill: "forwards" });
+			});
+
+			// Reveal Animations
+			const observerOptions = {
+				threshold: 0.1,
+				rootMargin: "0px 0px -50px 0px"
+			};
+
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('active');
+					}
+				});
+			}, observerOptions);
+
+			document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+		</script>
+	</body>
+</html>

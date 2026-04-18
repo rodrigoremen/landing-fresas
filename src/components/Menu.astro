@@ -1,0 +1,58 @@
+---
+const menuItems = [
+    {
+        name: "La Clásica",
+        desc: "El balance perfecto: fresas y nuestra crema original.",
+        price: "85",
+        tag: "Best Seller"
+    },
+    {
+        name: "Pink Dream",
+        desc: "Crema infusionada con frutos rojos y perlas rosas.",
+        price: "110",
+        tag: "Premium"
+    },
+    {
+        name: "Crumble Love",
+        desc: "Base de galleta artesanal y lluvia de nuez garapiñada.",
+        price: "125",
+        tag: "Especial"
+    }
+];
+---
+<section id="menu" class="section-padding bg-slate-50">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+            <div class="max-w-xl">
+                <span class="text-primary font-bold text-sm tracking-widest uppercase">El Menú</span>
+                <h2 class="text-4xl md:text-5xl mt-4">Nuestras Creaciones</h2>
+            </div>
+            <p class="text-slate-500 max-w-xs md:text-right">Todos nuestros productos incluyen nuestra firma artesanal de crema secreta.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {menuItems.map((item) => (
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group reveal">
+                    <div class="relative aspect-square bg-cream flex items-center justify-center p-12">
+                        <!-- Image placeholder -->
+                        <div class="text-center italic text-primary-light opacity-50 text-xs">
+                             <div class="text-4xl mb-2 opacity-100">🍧</div>
+                             Imagen de {item.name}
+                        </div>
+                        <div class="absolute top-6 left-6 px-4 py-1.5 bg-white/90 backdrop-blur text-[10px] font-bold uppercase tracking-widest rounded-full">{item.tag}</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl">{item.name}</h3>
+                            <span class="text-primary font-bold text-xl">${item.price}</span>
+                        </div>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-8">{item.desc}</p>
+                        <a href="#contacto" class="w-full inline-block py-4 border border-primary text-primary text-center rounded-2xl font-semibold group-hover:bg-primary group-hover:text-white transition-all duration-300 active:scale-95">
+                            Lo quiero
+                        </a>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
