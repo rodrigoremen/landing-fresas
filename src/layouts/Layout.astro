@@ -31,24 +31,42 @@ import '../styles/global.css';
 		<nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
 			<div class="container mx-auto px-6 flex justify-between items-center">
 				<a href="#" class="flex items-center gap-3">
-					<img src="/images/logo.webp" alt="Las Mas Fresas Logo" class="h-12 w-auto object-contain" />
+					<img src="/images/logo.webp" alt="Las Mas Fresas Logo" class="h-10 w-auto object-contain sm:h-12" />
 					<span class="text-2xl font-bold text-primary font-serif hidden sm:block">
 						Las Mas <span class="text-slate-900 italic font-normal">Fresas</span>
 					</span>
 				</a>
-				<ul class="hidden md:flex gap-10 items-center">
+				
+				<!-- Desktop Menu -->
+				<ul class="hidden md:flex gap-8 items-center">
 					<li><a href="#inicio" class="hover:text-primary transition-colors">Inicio</a></li>
 					<li><a href="#esencia" class="hover:text-primary transition-colors">Esencia</a></li>
 					<li><a href="#menu" class="hover:text-primary transition-colors">Menú</a></li>
 					<li><a href="#contacto" class="px-6 py-2 bg-primary text-white rounded-full text-sm font-semibold hover:bg-primary-dark transition-all">Pedir Ahora</a></li>
 				</ul>
-				<button class="md:hidden text-slate-900">
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-					</svg>
+
+				<!-- Hamburger Button -->
+				<button id="menu-toggle" class="md:hidden relative z-[60] w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus:outline-none" aria-label="Abrir menú">
+					<span class="w-8 h-0.5 bg-slate-900 transition-all duration-300 origin-center translate-y-0.5"></span>
+					<span class="w-8 h-0.5 bg-slate-900 transition-all duration-300"></span>
+					<span class="w-8 h-0.5 bg-slate-900 transition-all duration-300 origin-center -translate-y-0.5"></span>
 				</button>
 			</div>
 		</nav>
+
+		<!-- Mobile Menu Overlay -->
+		<div id="mobile-menu" class="fixed inset-0 bg-white z-[55] flex flex-col items-center justify-center translate-x-full transition-transform duration-500 ease-in-out md:hidden">
+			<ul class="flex flex-col items-center gap-8 text-3xl font-serif">
+				<li><a href="#inicio" class="mobile-link hover:text-primary">Inicio</a></li>
+				<li><a href="#esencia" class="mobile-link hover:text-primary">Esencia</a></li>
+				<li><a href="#menu" class="mobile-link hover:text-primary">Menú</a></li>
+				<li><a href="#contacto" class="mobile-link text-primary font-bold italic">Pedir Ahora</a></li>
+			</ul>
+			<div class="absolute bottom-12 flex gap-6">
+				<a href="#" class="text-slate-400 hover:text-primary transition-colors">Instagram</a>
+				<a href="#" class="text-slate-400 hover:text-primary transition-colors">TikTok</a>
+			</div>
+		</div>
 
 		<slot />
 
@@ -57,7 +75,7 @@ import '../styles/global.css';
 				<div>
 					<a href="#" class="flex items-center gap-3 mb-6">
 						<img src="/images/logo.webp" alt="Las Mas Fresas Logo" class="h-10 w-auto" />
-						<span class="text-2xl font-bold text-primary font-serif">Las Mas <span class="text-slate-900 italic font-normal">Fresas</span></span>
+						<span class="text-2xl font-bold text-primary font-serif italic">Las Mas <span class="text-slate-900 italic font-normal">Fresas</span></span>
 					</a>
 					<p class="mt-4 text-slate-500 max-w-xs">Elevando el postre clásico a una experiencia sensorial y estética inigualable.</p>
 				</div>
@@ -83,8 +101,50 @@ import '../styles/global.css';
 		</footer>
 
 		<script>
-			// Navigation effects
+			// Elements
 			const nav = document.getElementById('main-nav');
+			const menuToggle = document.getElementById('menu-toggle');
+			const mobileMenu = document.getElementById('mobile-menu');
+			const mobileLinks = document.querySelectorAll('.mobile-link');
+			const spans = menuToggle?.querySelectorAll('span');
+
+			// Mobile Menu Toggle
+			menuToggle?.addEventListener('click', () => {
+				const isOpen = mobileMenu?.classList.contains('translate-x-0');
+				
+				if (isOpen) {
+					closeMenu();
+				} else {
+					openMenu();
+				}
+			});
+
+			function openMenu() {
+				mobileMenu?.classList.replace('translate-x-full', 'translate-x-0');
+				document.body.style.overflow = 'hidden';
+				if (spans) {
+					spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+					spans[1].style.opacity = '0';
+					spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+				}
+			}
+
+			function closeMenu() {
+				mobileMenu?.classList.replace('translate-x-0', 'translate-x-full');
+				document.body.style.overflow = 'auto';
+				if (spans) {
+					spans[0].style.transform = 'none';
+					spans[1].style.opacity = '1';
+					spans[2].style.transform = 'none';
+				}
+			}
+
+			// Close on link click
+			mobileLinks.forEach(link => {
+				link.addEventListener('click', closeMenu);
+			});
+
+			// Navigation effects
 			window.addEventListener('scroll', () => {
 				if (window.scrollY > 50) {
 					nav?.classList.add('glass', 'py-4', 'shadow-sm');
